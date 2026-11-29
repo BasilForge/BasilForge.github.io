@@ -48,6 +48,12 @@ for (const page of [...pages, '404.html']) {
     if (!/dir="(ltr|auto)"/.test(tag)) problems.push(`${page}: number without its own direction: ${tag}`);
   }
 
+  // Before the page's script asks GitHub (or when GitHub refuses), Download must still give the newest installer.
+  for (const [tag] of html.matchAll(/<a[^>]*data-setup-link[^>]*>/g)) {
+    if (!tag.includes('href="https://github.com/BasilForge/Kairos/releases/latest/download/Kairos-Setup.exe"'))
+      problems.push(`${page}: Download not pointed at the latest installer: ${tag}`);
+  }
+
   const text = html.replace(/<script[\s\S]*?<\/script>/g, '');
   for (const bad of ['undefined', 'NaN', '[object']) {
     if (text.includes(bad)) problems.push(`${page}: contains "${bad}"`);

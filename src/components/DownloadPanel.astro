@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import { t, type Lang } from '../i18n/ui';
 import { formatStats, type StatKey } from '../lib/format';
-import type { KairosStats } from '../lib/github';
+import { LATEST_SETUP_URL, type KairosStats } from '../lib/github';
 import type { Project } from '../projects';
 
 interface Props {
@@ -26,7 +26,7 @@ const facts = (Object.keys(labels) as StatKey[]).map((key) => ({ key, label: lab
 
 <div class="download">
   <div class="actions">
-    <a class="btn btn-primary btn-lg" href={stats.setupUrl} data-setup-link>
+    <a class="btn btn-primary btn-lg" href={LATEST_SETUP_URL} data-setup-link>
       <Icon name="download" />{s.download} {project.name}
     </a>
     <a class="btn btn-ghost btn-lg" href={project.links.github}><Icon name="github" />{s['page.onGithub']}</a>

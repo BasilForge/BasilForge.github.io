@@ -7,7 +7,7 @@ import Shot from './Shot.astro';
 import Icon from './Icon.astro';
 import LiveStats from './LiveStats.astro';
 import { localePath, t, type Lang } from '../i18n/ui';
-import type { KairosStats } from '../lib/github';
+import { LATEST_SETUP_URL, type KairosStats } from '../lib/github';
 import type { Project } from '../projects';
 
 interface Props {
@@ -78,7 +78,7 @@ const s = t(lang);
 
   <section class="container section cta" data-reveal>
     <h2 class="display-title">{s['page.ctaTitle']}</h2>
-    <a class="btn btn-primary btn-lg" href={stats.setupUrl} data-setup-link>
+    <a class="btn btn-primary btn-lg" href={LATEST_SETUP_URL} data-setup-link>
       <Icon name="download" />{s.download} {project.name}
       <span class="btn-badge" dir="ltr" data-stat="version">v{stats.version}</span>
     </a>

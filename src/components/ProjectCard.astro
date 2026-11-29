@@ -4,7 +4,7 @@ import Shot from './Shot.astro';
 import { localePath, t, type Lang } from '../i18n/ui';
 import { formatCount } from '../lib/format';
 import type { Project } from '../projects';
-import type { KairosStats } from '../lib/github';
+import { LATEST_SETUP_URL, type KairosStats } from '../lib/github';
 
 interface Props {
   project: Project;
@@ -26,7 +26,7 @@ const details = localePath(lang, `/${project.slug}/`);
       <span class="label"><Icon name="github" />{s['card.downloads']}</span>
     </p>
     <div class="actions">
-      <a class="btn btn-primary" href={stats.setupUrl} data-setup-link>
+      <a class="btn btn-primary" href={LATEST_SETUP_URL} data-setup-link>
         <Icon name="download" />{s.download}
         <span class="btn-badge" data-stat="version" dir="ltr">v{stats.version}</span>
       </a>

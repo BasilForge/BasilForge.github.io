@@ -3,14 +3,18 @@
 # in English and Arabic, on a hidden Windows desktop of its own (Kairos's tools\run-hidden.ps1 -OwnDesktop), then
 # WebP at 1600 px and 800 px into public\media\kairos\<lang>\ (cut to the entry's crop: the part of a tall page that
 # shows the feature), and the pictures' sizes into src\data\shot-sizes.json. Nothing shows on screen or makes a sound.
-#   kairos-media.ps1 -Exe <Kairos.exe of a release build> -Work <scratch folder> -KairosRepo <Kairos checkout> [-Only status,mixer]
+#   kairos-media.ps1 -Exe <Kairos.exe of a build with its dev tools (Debug)> -Work <scratch folder> -KairosRepo <Kairos checkout>
+#     -Samples <folder with made-up clips in VALORANT\> [-Thumb <a still of them>] [-Only status,mixer]
 param(
     [Parameter(Mandatory)][string]$Exe,
     [Parameter(Mandatory)][string]$Work,
     [Parameter(Mandatory)][string]$KairosRepo,
+    [Parameter(Mandatory)][string]$Samples,
+    [string]$Thumb, # Share's picture and trim bar; without it they stay black
     [string[]]$Only = @()
 )
 $ErrorActionPreference = 'Stop'
+$Only = @($Only | ForEach-Object { $_ -split ',' } | Where-Object { $_ }) # pwsh -File passes "a,b" as one string
 $site = Split-Path $PSScriptRoot -Parent
 $shots = Get-Content (Join-Path $PSScriptRoot 'kairos-shots.json') -Raw | ConvertFrom-Json
 $run = Join-Path $KairosRepo 'tools\run-hidden.ps1'
@@ -19,8 +23,9 @@ $sizes = if (Test-Path $sizesFile) { Get-Content $sizesFile -Raw | ConvertFrom-J
 
 # Never the running Kairos: a pipe of this run's own, made-up VALORANT clips (the editor and Share open a real one), no sound.
 $env:KAIROS_PIPE = "KairosSiteShots$PID"
-$env:KAIROS_RENDER_SAMPLES = Join-Path $KairosRepo 'brag-output\work\samples-val'
-$clips = Join-Path $KairosRepo 'brag-output\work\samples-val\VALORANT'
+$env:KAIROS_RENDER_SAMPLES = $Samples
+$clips = Join-Path $Samples 'VALORANT'
+if ($Thumb) { $env:KAIROS_RENDER_THUMB = $Thumb }
 $env:SDL_AUDIO_DRIVER = 'dummy'
 
 foreach ($lang in 'en', 'ar') {
@@ -31,7 +36,7 @@ foreach ($lang in 'en', 'ar') {
         $data = Join-Path $Work "data-$lang-$($shot.name)"
         Remove-Item -Recurse -Force $data -ErrorAction SilentlyContinue
         New-Item -ItemType Directory -Force $data | Out-Null
-        $env:KAIROS_RENDER_CLIP = Join-Path $clips ($shot.clip ?? 'VALORANT 2026-10-18 17-14-05.mp4')
+        $env:KAIROS_RENDER_CLIP = Join-Path $clips ($shot.clip ?? 'VALORANT 2026-11-28 22-41-07.mp4')
         $png = Join-Path $Work "$($shot.name)-$lang.png"
         $arguments = @('--render', $shot.page, $png, $lang) + @($shot.state | Where-Object { $_ })
         & $run -Exe $Exe -Arguments $arguments -Out (Join-Path $Work "$($shot.name)-$lang.log") -DataDir $data -TimeoutSec 180 -OwnDesktop

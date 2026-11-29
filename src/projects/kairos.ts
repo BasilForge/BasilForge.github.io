@@ -64,7 +64,7 @@ export const kairos: Project = {
         ar: 'يختار كايروس أفضل ما يسجّل به جهازك، بصيغة H.264 التي تعمل في كل مكان وحتى 1440p. وإذا استهلكت اللعبة كرت الشاشة، يخفّف التسجيل بنفسه بدل أن يتقطّع.',
       },
       image: 'quality',
-      alt: { en: 'The Quality page set to Automatic', ar: 'صفحة الجودة على الوضع التلقائي' },
+      alt: { en: 'The Quality page: quality level and format, with H.264 recommended', ar: 'صفحة الجودة: مستوى الجودة والصيغة، وH.264 هي المقترحة' },
     },
     {
       id: 'editor',

@@ -24,8 +24,8 @@ describe('projects', () => {
     expect(new Set(kairos.features.map((f) => f.id)).size).toBe(kairos.features.length);
   });
 
-  it('says what is new in 1.1 in 6 to 8 points', () => {
-    expect(kairos.whatsNew.version).toBe('1.1');
+  it('says what is new in 1.2 in 6 to 8 points', () => {
+    expect(kairos.whatsNew.version).toBe('1.2');
     expect(kairos.whatsNew.items.length).toBeGreaterThanOrEqual(6);
     expect(kairos.whatsNew.items.length).toBeLessThanOrEqual(8);
   });
@@ -33,13 +33,5 @@ describe('projects', () => {
   it('finds a project by its slug', () => {
     expect(getProject('kairos')).toBe(kairos);
     expect(getProject('nope')).toBeUndefined();
-  });
-});
-
-describe('what is new in Kairos 1.1', () => {
-  it('keeps RAM as a choice for the replay (1.1 moves it to disk by default, RAM stays switchable)', () => {
-    const replay = kairos.whatsNew.items.find((i) => /RAM/.test(i.en))!;
-    expect(replay.en).toMatch(/disk or in RAM/);
-    expect(replay.ar).toMatch(/القرص أو في الذاكرة/);
   });
 });

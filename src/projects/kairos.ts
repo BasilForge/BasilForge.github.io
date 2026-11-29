@@ -70,8 +70,8 @@ export const kairos: Project = {
       id: 'editor',
       title: { en: 'Edit without leaving', ar: 'حرّر دون أن تغادر' },
       body: {
-        en: 'Cut and join parts, change speed and sound per part, add text, auto captions made on your PC, drawings and blur, and now zoom into any area of the picture.',
-        ar: 'قصّ واجمع الأجزاء، وغيّر السرعة والصوت لكل جزء، وأضف نصوصًا وترجمة تلقائية تُصنع على جهازك ورسومات وتمويهًا، والآن كبّر أي منطقة من الصورة.',
+        en: 'Simple for quick cuts, or Advanced, a studio where every layer has its own track: text that moves, about 200 stickers, effects, transitions, a zoom that follows your pointer and captions for every voice.',
+        ar: 'بسيط للقص السريع، أو متقدّم كاستوديو لكل طبقة فيه مسارها: نص يتحرك وقرابة 200 ملصق ومؤثرات وانتقالات وتكبير يتبع المؤشر وترجمة لكل صوت.',
       },
       image: 'editor',
       alt: { en: 'The editor with a title, captions and drawings on a VALORANT clip', ar: 'المحرّر مع عنوان وترجمة ورسومات على مقطع من فالورانت' },
@@ -80,8 +80,8 @@ export const kairos: Project = {
       id: 'share',
       title: { en: 'Share in a click', ar: 'شارك بضغطة' },
       body: {
-        en: 'Copy a clip made to fit Discord’s 10, 50 or 500 MB, drag it straight into a chat, or let Kairos post it to X, TikTok or Instagram for you.',
-        ar: 'انسخ المقطع بحجم يناسب ديسكورد (10 أو 50 أو 500 ميقابايت)، أو اسحبه مباشرة إلى المحادثة، أو دع كايروس ينشره لك في X وتيك توك وإنستغرام.',
+        en: 'Copy a clip sized for Discord or send a Discord link in one press, post to X, TikTok, Instagram or YouTube, or send clips to your phone with one QR code.',
+        ar: 'انسخ المقطع بحجم يناسب ديسكورد أو أرسل رابطه بضغطة، وانشره في X وتيك توك وإنستغرام ويوتيوب، أو أرسله إلى جوالك برمز QR واحد.',
       },
       image: 'share',
       alt: { en: 'Copy for Discord with the size choices', ar: 'النسخ لديسكورد مع خيارات الحجم' },
@@ -108,15 +108,18 @@ export const kairos: Project = {
     },
   ],
   whatsNew: {
-    version: '1.1',
+    version: '1.2',
     items: [
-      { en: 'An audio mixer: a row, a level and a track for each sound.', ar: 'خلاط صوت: صف ومستوى ومسار لكل صوت.' },
-      { en: 'Your camera in a corner, or over a 9:16 picture.', ar: 'كاميرتك في زاوية، أو فوق صورة 9:16.' },
-      { en: 'Automatic quality that steps down by itself if frames are skipped.', ar: 'جودة تلقائية تخفّ بنفسها إذا تأخر التسجيل.' },
-      { en: 'Recording always starts: if one encoder can’t, the next one records.', ar: 'التسجيل يبدأ دائمًا: إذا تعذّر مشفّر، سجّل الذي بعده.' },
-      { en: 'Instant replay on your disk or in RAM, your choice: on disk, a long replay costs no memory.', ar: 'الإعادة الفورية على القرص أو في الذاكرة حسب اختيارك، وعلى القرص لا تستهلك الإعادة الطويلة ذاكرة الجهاز.' },
-      { en: 'Copy sized for Discord, drag clips into Discord, save to the cloud in one click.', ar: 'نسخ بحجم ديسكورد، وسحب المقاطع إليه، وحفظ في السحابة بضغطة.' },
-      { en: 'Zoom in the editor, and a smarter Smart Save.', ar: 'تكبير في المحرّر، وحفظ ذكي أذكى.' },
+      {
+        en: 'A new editor: Simple, with one-press tiles, or Advanced, a full studio with layers that move, stickers, effects and transitions.',
+        ar: 'محرّر جديد: بسيط بأزرار بضغطة واحدة، أو متقدّم كاستوديو كامل بطبقات تتحرك وملصقات ومؤثرات وانتقالات.',
+      },
+      { en: 'Auto captions for every voice: your microphone, Discord and the game’s voice chat, Arabic too.', ar: 'ترجمة تلقائية لكل صوت: ميكروفونك وديسكورد ودردشة اللعبة الصوتية، والعربية أيضًا.' },
+      { en: 'Steam achievements show as bronze, silver, gold or platinum trophies, over the game and in your clip.', ar: 'إنجازات ستيم تظهر ككؤوس برونزية وفضية وذهبية وبلاتينية، فوق اللعبة وفي مقطعك.' },
+      { en: 'Vibrance for stronger colours, safe for online games, and ReShade looks for single-player games.', ar: 'حيوية الألوان لألوان أقوى وآمنة للألعاب الأونلاين، ومظاهر ReShade لألعاب اللاعب الواحد.' },
+      { en: 'Steadier recording: a black picture comes back by itself, the replay survives a crash, and real HDR clips.', ar: 'تسجيل أثبت: الصورة السوداء ترجع بنفسها، والإعادة تنجو من الانهيار، ومقاطع HDR حقيقية.' },
+      { en: 'Share to YouTube too, a Discord link in one press, and Send to phone with one QR code.', ar: 'شارك في يوتيوب أيضًا، ورابط ديسكورد بضغطة، وأرسل إلى جوالك برمز QR واحد.' },
+      { en: 'A new look with theme colours of your own, and controller buttons as hotkeys.', ar: 'شكل جديد بألوان تختارها أنت، وأزرار يد التحكم كاختصارات.' },
     ],
   },
   requirements: {

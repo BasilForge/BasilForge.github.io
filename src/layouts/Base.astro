@@ -38,6 +38,16 @@ const image = new URL(ogImage, site).href;
 <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
   <head>
     <meta charset="utf-8" />
+    {
+      lang === 'en' && Astro.url.pathname === '/' && (
+        <script is:inline>
+          // The site opens in Arabic: a visit to the English home goes to /ar/ unless the visitor chose English.
+          try {
+            if (localStorage.getItem('bf-lang') !== 'en') location.replace('/ar/');
+          } catch {}
+        </script>
+      )
+    }
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -49,7 +59,7 @@ const image = new URL(ogImage, site).href;
     <link rel="canonical" href={url} />
     {!arabicOnly && <link rel="alternate" hreflang="en" href={new URL(enPath, site).href} />}
     <link rel="alternate" hreflang="ar" href={new URL(arPath, site).href} />
-    {!arabicOnly && <link rel="alternate" hreflang="x-default" href={new URL(enPath, site).href} />}
+    {!arabicOnly && <link rel="alternate" hreflang="x-default" href={new URL(arPath, site).href} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="BasilForge" />
     <meta property="og:title" content={title} />
@@ -87,11 +97,21 @@ const image = new URL(ogImage, site).href;
       const sky = document.querySelector<HTMLCanvasElement>('[data-night-sky]');
       if (sky) startNightSky(sky);
 
+      // The language read last is the one the English home keeps (see the head). The switch records the choice before
+      // it navigates, so the home's script, run again on arrival, does not send the visitor back.
+      const remember = (lang: string | null) => {
+        try {
+          if (lang) localStorage.setItem('bf-lang', lang);
+        } catch {}
+      };
+      document.addEventListener('click', (e) => remember((e.target as Element).closest?.('a[hreflang]')?.getAttribute('hreflang') ?? null), true);
+
       let header: HTMLElement | null = null;
       addEventListener('scroll', () => header?.toggleAttribute('data-scrolled', scrollY > 8), { passive: true });
       document.addEventListener('astro:after-swap', () => document.documentElement.classList.add('js'));
       document.addEventListener('astro:page-load', () => {
         clearTimeout((window as { __revealFallback?: number }).__revealFallback);
+        remember(document.documentElement.lang);
         startReveal(document, window.IntersectionObserver, matchMedia('(prefers-reduced-motion: reduce)').matches);
         header = document.querySelector<HTMLElement>('[data-header]');
         header?.toggleAttribute('data-scrolled', scrollY > 8);

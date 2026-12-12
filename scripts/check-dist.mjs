@@ -26,6 +26,10 @@ for (const page of [...pages, ...arabicOnly, '404.html']) {
   const file = join(dist, page);
   if (!existsSync(file)) continue;
   const html = readFileSync(file, 'utf8');
+  // The site opens in Arabic: a first visit to the English home goes to /ar/, unless the visitor chose English.
+  const toArabic = html.includes("location.replace('/ar/')");
+  if (page === 'index.html' ? !toArabic : toArabic)
+    problems.push(`${page}: ${page === 'index.html' ? 'a first visit does not open in Arabic' : 'only the English home sends visitors to Arabic'}`);
 
   if (pages.includes(page)) {
     const arabic = page.startsWith('ar/');

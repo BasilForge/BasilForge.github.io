@@ -1,5 +1,5 @@
 ---
-/** A wing page (tools, translations): the slim night scene with its title, a way back home, then the page. */
+/** A wing page (tools, translations): the home's full night scene with its title, a way back home, then the page. */
 import SceneHeader from './SceneHeader.astro';
 import Icon from './Icon.astro';
 import { localePath, t, type Lang } from '../i18n/ui';
@@ -13,7 +13,7 @@ interface Props {
 const { lang, title, sub } = Astro.props;
 ---
 
-<SceneHeader title={title} sub={sub} compact />
+<SceneHeader title={title} sub={sub} />
 <div class="container wing">
   <a class="back" href={localePath(lang, '/')}><Icon name="arrow" class="back-arrow" />{t(lang)['wing.back']}</a>
   <slot />

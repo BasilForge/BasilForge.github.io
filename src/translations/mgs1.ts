@@ -1,0 +1,47 @@
+import type { Translation } from './types';
+
+export const mgs1: Translation = {
+  slug: 'mgs1',
+  name: 'ميتال قير سوليد',
+  latinName: 'Metal Gear Solid',
+  platforms: ['pc'],
+  status: { done: true },
+  addedAt: '2026-12-12',
+  download: { version: '1.0', file: '/downloads/MGS1_Arabic-v1.0.zip' },
+  beforeAfter: { en: 'ba-codec-en.webp', ar: 'ba-codec-ar.webp', alt: 'أول مكالمة كوديك بالعربي: «ما الوضع يا سنيك؟»' },
+  edition: { store: 'Steam', name: 'Master Collection' },
+  lead: 'العب ميتال قير الأولى كلها بالعربي: المكالمات، والمشاهد، والقوائم، وحتى الكتابة الصغيرة.',
+  poster: 'poster.webp',
+  pairs: [
+    { id: 'nosmoke', caption: 'لوحة «ممنوع التدخين» في شريط الإيجاز' },
+    { id: 'option', caption: 'الخيارات وإعدادات الأزرار' },
+    { id: 'demo', caption: 'مسرح المشاهد' },
+    { id: 'prevops', caption: 'العمليات السابقة' },
+    { id: 'newgame', caption: 'لعبة جديدة' },
+    { id: 'special', caption: 'قائمة الإضافات' },
+  ],
+  gallery: [
+    { id: 'title', caption: 'شاشة البداية والشعار' },
+    { id: 'opening', caption: 'ترجمة المقدمة' },
+    { id: 'codec', caption: 'مكالمات الكوديك' },
+    { id: 'scope', caption: 'وصف الأغراض' },
+    { id: 'options', caption: 'قائمة الخيارات' },
+    { id: 'briefing', caption: 'ملف الإيجاز' },
+    { id: 'vr', caption: 'قوائم التدريب' },
+    { id: 'continue', caption: 'شاشة المتابعة' },
+  ],
+  covers: [
+    { icon: 'chat', title: 'المكالمات والمشاهد', body: 'كل مكالمات الكوديك، وترجمة المشاهد السينمائية، وكلام الشخصيات وأنت تلعب.' },
+    { icon: 'image', title: 'الصور والقوائم', body: 'القوائم، والرسائل اللي على شكل صور، وأسماء المناطق، وبطاقات المقدمة، والشعار.' },
+    { icon: 'lines', title: 'الكتابة الصغيرة', body: 'شريط الصحة، والأغراض والأسلحة، وأسماء الزعماء، وشاشات الحفظ، وتدريب الواقع الافتراضي.' },
+    { icon: 'doc', title: 'سجل المهمة', body: 'ملخص القصة بعد ما تحمّل حفظك، و«العمليات السابقة» في قائمة الإضافات.' },
+  ],
+  install: [
+    { title: 'انسخ المجلد', body: 'حط مجلد `MGS1_Arabic` داخل مجلد اللعبة، اللي فيه `windata`.' },
+    { title: 'شغّل التثبيت', body: 'اضغط `Install.bat` مرتين، والأداة تعرّب اللعبة بنفسها.' },
+    { title: 'اختر النسخة الأمريكية', body: 'من قائمة اللعبة اختر `US`، وخلّ «الدقة العالية» شغّالة عشان تطلع الصور بالعربي.' },
+  ],
+  requires: 'Metal Gear Solid من مجموعة Master Collection على Steam، محدّثة وبدون تعديلات، على ويندوز.',
+  uninstall: 'شغّل `Uninstall.bat` وترجع اللعبة زي ما كانت. أو من Steam اختر `Verify integrity`.',
+  legal: 'Metal Gear Solid علامة تجارية لـ Konami. هذا تعريب جماهيري مجاني وغير رسمي.',
+};

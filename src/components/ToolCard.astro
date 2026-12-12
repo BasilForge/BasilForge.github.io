@@ -1,0 +1,104 @@
+---
+/** A tool in the tools wing's grid: its logo, one line, its version and downloads. */
+import Icon from './Icon.astro';
+import { localePath, t, type Lang } from '../i18n/ui';
+import { formatCount } from '../lib/format';
+import type { Project } from '../projects';
+import type { ReleaseStats } from '../lib/github';
+
+interface Props {
+  project: Project;
+  lang: Lang;
+  stats: ReleaseStats;
+}
+
+const { project, lang, stats } = Astro.props;
+const s = t(lang);
+---
+
+<li
+  class="tool-item"
+  data-catalog-item
+  data-name={project.name}
+  data-keywords={`${project.tagline.en} ${project.tagline.ar}`}
+  data-facets={project.category ? project.category.en.toLowerCase() : ''}
+  data-added={project.addedAt}
+  data-downloads={stats.downloads}
+>
+  <a class="card tool" href={localePath(lang, `/${project.slug}/`)}>
+    <img class="logo" src={project.logo} alt={project.name} width="250" height="70" />
+    <p class="tagline">{project.tagline[lang]}</p>
+    <span class="meta">
+      <span class="v" dir="ltr" data-stat="version">v{stats.version}</span>
+      <span class="dl"><Icon name="github" /><span dir="ltr" data-stat="downloads">{formatCount(stats.downloads, lang)}</span>{s['card.downloads']}</span>
+    </span>
+  </a>
+</li>
+
+<style>
+  .tool-item[hidden] {
+    display: none;
+  }
+
+  .tool {
+    display: block;
+    height: 100%;
+    padding: 22px;
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 250ms ease, border-color 250ms ease;
+  }
+
+  .tool:hover {
+    transform: translateY(-3px);
+    border-color: rgb(163 184 255 / 0.4);
+  }
+
+  .logo {
+    height: 34px;
+    width: auto;
+  }
+
+  .tagline {
+    margin: 12px 0 14px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .v {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0 8px;
+  }
+
+  .dl {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .dl :global(svg) {
+    width: 14px;
+    height: 14px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tool:hover {
+      transform: none;
+    }
+  }
+</style>

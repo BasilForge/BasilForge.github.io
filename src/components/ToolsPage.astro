@@ -1,0 +1,55 @@
+---
+/** The tools wing: every tool in a grid, with search and filters once there are enough of them. */
+import Base from '../layouts/Base.astro';
+import WingShell from './WingShell.astro';
+import CatalogToolbar from './CatalogToolbar.astro';
+import ToolCard from './ToolCard.astro';
+import LiveStats from './LiveStats.astro';
+import { countLabel, localePath, pageTitle, t, type Lang } from '../i18n/ui';
+import { projects } from '../projects';
+import { kairosStatsForBuild } from '../lib/github';
+import { TOOLBAR_MIN } from '../lib/catalog';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const s = t(lang);
+// shortcut: every tool shows Kairos's release numbers, since Kairos is the only tool; give Project its own release
+// (repo + asset) and use releaseStatsForBuild when a second tool arrives.
+const stats = await kairosStatsForBuild();
+const tools = [...projects].sort((a, b) => b.addedAt.localeCompare(a.addedAt));
+const facets = [...new Map(tools.flatMap((p) => (p.category ? [[p.category.en.toLowerCase(), p.category[lang]]] : []))).entries()].map(
+  ([id, label]) => ({ id, label, group: 'category' }),
+);
+---
+
+<Base lang={lang} title={pageTitle(s['tools.title'], lang)} description={s['tools.description']} path={localePath(lang, '/tools/')}>
+  <WingShell lang={lang} title={s['tools.title']} sub={`${countLabel(tools.length, 'tool', lang)} · ${s['tools.free']}`}>
+    <div data-catalog>
+      {tools.length >= TOOLBAR_MIN && <CatalogToolbar lang={lang} kind="tool" total={tools.length} facets={facets} downloadsSort />}
+      <ul class="tool-grid" data-grid>
+        {tools.map((project) => <ToolCard project={project} lang={lang} stats={stats} />)}
+      </ul>
+    </div>
+  </WingShell>
+  <LiveStats />
+</Base>
+
+<style>
+  .tool-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 360px));
+    gap: 16px;
+  }
+
+  @media (max-width: 620px) {
+    .tool-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -2,12 +2,15 @@
 /** The home page's moving night scene: a short looping video that melts into the page's black on every side. */
 interface Props {
   title: string;
+  /** A wing page's slim strip of the same scene, with a line under the title. */
+  compact?: boolean;
+  sub?: string;
 }
 
-const { title } = Astro.props;
+const { title, compact = false, sub } = Astro.props;
 ---
 
-<section class="scene-header">
+<section class:list={['scene-header', { compact }]}>
   <div class="scene-wrap" aria-hidden="true">
     <div class="scene">
     <video autoplay muted loop playsinline preload="metadata" poster="/media/theme/moon-poster.webp" data-scene>
@@ -21,6 +24,7 @@ const { title } = Astro.props;
   </div>
   <div class="container titles">
     <h1 id="work-title" class="display-title" data-reveal>{title}</h1>
+    {sub && <p class="sub" data-reveal>{sub}</p>}
   </div>
 </section>
 
@@ -72,6 +76,26 @@ const { title } = Astro.props;
   :lang(ar) h1 {
     font-size: clamp(42px, 7vw, 92px);
     line-height: 1.35;
+  }
+
+  .compact .scene {
+    height: clamp(190px, 19vw, 270px);
+    min-height: 0;
+  }
+
+  .compact .titles {
+    bottom: 12%;
+  }
+
+  .compact h1,
+  :lang(ar) .compact h1 {
+    font-size: clamp(40px, 4.8vw, 66px);
+  }
+
+  .sub {
+    color: var(--muted);
+    font-size: clamp(15px, 1.4vw, 17px);
+    text-shadow: 0 2px 10px rgb(8 7 15 / 0.9);
   }
 
 </style>

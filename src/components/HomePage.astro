@@ -1,11 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProjectCard from './ProjectCard.astro';
-import LiveStats from './LiveStats.astro';
+import Doors from './Doors.astro';
 import SceneHeader from './SceneHeader.astro';
-import { localePath, t, type Lang } from '../i18n/ui';
+import { localePath, pageTitle, t, type Lang } from '../i18n/ui';
 import { projects } from '../projects';
-import { kairosStatsForBuild } from '../lib/github';
 
 interface Props {
   lang: Lang;
@@ -13,17 +11,14 @@ interface Props {
 
 const { lang } = Astro.props;
 const s = t(lang);
-const stats = await kairosStatsForBuild();
 ---
 
-<Base lang={lang} title="BasilForge" description={s['home.description']} path={localePath(lang, '/')} ogImage={projects[0].ogImage}>
+<Base lang={lang} title={pageTitle(null, lang)} description={s['home.description']} path={localePath(lang, '/')} ogImage={projects[0].ogImage}>
   <SceneHeader title={s['home.title']} />
 
   <section class="container works" aria-labelledby="work-title">
-    {projects.map((project) => <ProjectCard project={project} lang={lang} stats={stats} />)}
+    <Doors lang={lang} />
   </section>
-
-  <LiveStats />
 </Base>
 
 <style>

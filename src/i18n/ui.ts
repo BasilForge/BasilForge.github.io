@@ -1,3 +1,5 @@
+import { formatCount } from '../lib/format';
+
 export type Lang = 'en' | 'ar';
 
 const en = {
@@ -33,6 +35,22 @@ const en = {
   'page.security': 'Report a security issue privately',
   'page.source': 'Source code',
   'page.ctaTitle': 'Ready for your next clip?',
+  'doors.tools.title': 'Tools',
+  'doors.tools.line': 'Windows apps for players.',
+  'doors.tools.more': 'Kairos, and more to come',
+  'doors.tr.title': 'Arabic game translations',
+  'doors.tr.line': 'Whole games in Arabic. The pages are in Arabic.',
+  'doors.tr.more': 'Metal Gear Solid, and more to come',
+  'wing.back': 'Back to my works',
+  'tools.title': 'My tools',
+  'tools.free': 'all free',
+  'tools.description': 'Free Windows tools by BasilForge, starting with Kairos.',
+  'catalog.search': 'Search',
+  'catalog.sort': 'Sort',
+  'catalog.all': 'All',
+  'catalog.sort.new': 'Newest',
+  'catalog.sort.az': 'A–Z',
+  'catalog.sort.downloads': 'Most downloaded',
 };
 
 type Ui = Record<keyof typeof en, string>;
@@ -70,6 +88,22 @@ const ar: Ui = {
   'page.security': 'أبلغ عن ثغرة أمنية بشكل خاص',
   'page.source': 'الكود المصدري',
   'page.ctaTitle': 'جاهز لمقطعك القادم؟',
+  'doors.tools.title': 'الأدوات',
+  'doors.tools.line': 'برامج ويندوز تخدم اللاعب.',
+  'doors.tools.more': 'كايروس، وأدوات جاية',
+  'doors.tr.title': 'الترجمات',
+  'doors.tr.line': 'ألعاب كاملة بالعربي.',
+  'doors.tr.more': 'ميتال قير سوليد، وألعاب جاية',
+  'wing.back': 'رجوع لأعمالي',
+  'tools.title': 'أدواتي',
+  'tools.free': 'كلها مجانية',
+  'tools.description': 'أدوات ويندوز مجانية من BasilForge، وأولها كايروس.',
+  'catalog.search': 'ابحث في',
+  'catalog.all': 'الكل',
+  'catalog.sort': 'الترتيب',
+  'catalog.sort.new': 'الأحدث',
+  'catalog.sort.az': 'أ - ي',
+  'catalog.sort.downloads': 'الأكثر تحميلًا',
 };
 
 export const ui: Record<Lang, Ui> = { en, ar };
@@ -87,4 +121,32 @@ export function localePath(lang: Lang, path: string): string {
 export function altPath(path: string, lang: Lang): string {
   if (lang === 'ar') return path.replace(/^\/ar(?=\/)/, '');
   return localePath('ar', path);
+}
+
+export type CountNoun = 'tool' | 'translation' | 'result';
+
+/** Arabic forms by plural category: one and two are words, few is the plural, the rest the singular. */
+const arNouns: Record<CountNoun, { one: string; two: string; few: string; other: string }> = {
+  tool: { one: 'أداة واحدة', two: 'أداتان', few: 'أدوات', other: 'أداة' },
+  translation: { one: 'ترجمة واحدة', two: 'ترجمتان', few: 'ترجمات', other: 'ترجمة' },
+  result: { one: 'نتيجة واحدة', two: 'نتيجتان', few: 'نتائج', other: 'نتيجة' },
+};
+const arRules = new Intl.PluralRules('ar');
+
+/** "3 أدوات", "11 أداة", "2 tools": a count with its noun in the page's language. */
+export function countLabel(n: number, noun: CountNoun, lang: Lang): string {
+  const num = formatCount(n, lang);
+  const forms = arNouns[noun];
+  if (n === 0) return lang === 'en' ? `No ${noun}s` : `ما فيه ${forms.few}`;
+  if (lang === 'en') return `${num} ${noun}${n === 1 ? '' : 's'}`;
+  const rule = arRules.select(n);
+  if (rule === 'one') return forms.one;
+  if (rule === 'two') return forms.two;
+  return `${num} ${rule === 'few' ? forms.few : forms.other}`;
+}
+
+/** The tab title: Arabic pages carry the Arabic name صياغة, English ones BasilForge. */
+export function pageTitle(name: string | null, lang: Lang): string {
+  if (lang === 'ar') return name ? `${name} · صياغة` : 'BasilForge · صياغة';
+  return name ? `${name} · BasilForge` : 'BasilForge';
 }

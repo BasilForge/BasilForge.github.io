@@ -1,0 +1,184 @@
+---
+/** A wing's search, filter chips and sort. Render it only from TOOLBAR_MIN items: its script comes with it. */
+import { countLabel, t, type CountNoun, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  kind: CountNoun;
+  total: number;
+  /** One chip per facet; chips of one group exclude each other. Only facets some item has. */
+  facets: { id: string; label: string; group: string }[];
+  /** Offer "most downloaded" only when every item has its own count. */
+  downloadsSort: boolean;
+}
+
+const { lang, kind, total, facets, downloadsSort } = Astro.props;
+const s = t(lang);
+const placeholder = `${s['catalog.search']} ${countLabel(total, kind, lang)}…`;
+---
+
+<div class="catalog-toolbar" data-toolbar>
+  <label class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+    <input type="search" placeholder={placeholder} aria-label={placeholder} data-search />
+    <kbd aria-hidden="true">/</kbd>
+  </label>
+  {
+    facets.length > 0 && (
+      <div class="chips">
+        <button class="chip" type="button" aria-pressed="true" data-facet-all>{s['catalog.all']}</button>
+        {facets.map((f) => (
+          <button class="chip" type="button" aria-pressed="false" data-facet={f.id} data-group={f.group}>{f.label}</button>
+        ))}
+      </div>
+    )
+  }
+  <select aria-label={s['catalog.sort']} data-sort>
+    <option value="new">{s['catalog.sort.new']}</option>
+    {downloadsSort && <option value="downloads">{s['catalog.sort.downloads']}</option>}
+    <option value="az">{s['catalog.sort.az']}</option>
+  </select>
+</div>
+<p class="count" aria-live="polite" data-count>{countLabel(total, 'result', lang)}</p>
+
+<script>
+  import { bindCatalog } from '../scripts/catalog';
+
+  document.addEventListener('astro:page-load', () => {
+    const root = document.querySelector<HTMLElement>('[data-catalog]');
+    if (root) bindCatalog(root);
+  });
+</script>
+
+<style>
+  .catalog-toolbar {
+    position: sticky;
+    top: 68px;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    padding: 12px;
+    margin: 6px 0 8px;
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--surface-2) 88%, transparent);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+  }
+
+  .search {
+    flex: 1 1 260px;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 0 14px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .search:focus-within {
+    border-color: var(--accent);
+  }
+
+  .search svg {
+    width: 18px;
+    height: 18px;
+    color: var(--muted);
+    flex: none;
+  }
+
+  .search input {
+    flex: 1;
+    min-width: 0;
+    background: none;
+    border: 0;
+    color: var(--text);
+    font: inherit;
+    outline: none;
+  }
+
+  kbd {
+    font: 12px Inter, sans-serif;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1px 7px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .chip {
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0 14px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  .chip:hover {
+    color: var(--text);
+  }
+
+  .chip[aria-pressed='true'] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  select {
+    font: inherit;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    min-height: 46px;
+    padding: 0 12px;
+  }
+
+  .count {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 4px 4px 14px;
+  }
+
+  @media (max-width: 620px) {
+    .catalog-toolbar {
+      position: static;
+      padding: 10px;
+    }
+
+    .search {
+      flex-basis: 100%;
+    }
+
+    .chips {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      width: 100%;
+      scrollbar-width: none;
+    }
+
+    .chip {
+      white-space: nowrap;
+    }
+
+    select {
+      width: 100%;
+    }
+  }
+</style>

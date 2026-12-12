@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import releases from './fixtures/releases.json';
 import repo from './fixtures/repo.json';
 import fallbackJson from '../src/data/github-fallback.json';
-import { loadKairosStats, statsFrom, SETUP_ASSET } from '../src/lib/github';
+import { latestDownloadUrl, loadKairosStats, releaseStatsForBuild, statsFrom, SETUP_ASSET } from '../src/lib/github';
 
 const setupCount = releases
   .flatMap((r) => r.assets)
@@ -75,5 +75,42 @@ describe('loadKairosStats', () => {
       Response.json(String(input).includes('/releases') ? releases : repo),
     );
     expect(stats).toEqual(statsFrom(releases, repo));
+  });
+});
+
+describe('any repository', () => {
+  const zipRelease = {
+    tag_name: 'v1.0',
+    draft: false,
+    prerelease: false,
+    published_at: '2026-12-12T12:00:00Z',
+    assets: [
+      {
+        name: 'MGS1_Arabic.zip',
+        size: 13213696,
+        download_count: 5,
+        browser_download_url: 'https://github.com/BasilForge/mgs1-arabic/releases/download/v1.0/MGS1_Arabic.zip',
+      },
+    ],
+  };
+
+  it('statsFrom picks the named asset', () => {
+    const s = statsFrom([zipRelease], repo, 'MGS1_Arabic.zip')!;
+    expect(s).toMatchObject({ version: '1.0', setupBytes: 13213696, downloads: 5 });
+    expect(statsFrom([zipRelease], repo)).toBeNull();
+  });
+
+  it('releaseStatsForBuild falls back when the repo is missing', async () => {
+    const fallback = { ...fallbackJson, version: '1.0' };
+    const stats = await releaseStatsForBuild('BasilForge/missing', 'MGS1_Arabic.zip', fallback, async () =>
+      new Response('Not Found', { status: 404 }),
+    );
+    expect(stats).toBe(fallback);
+  });
+
+  it('latestDownloadUrl', () => {
+    expect(latestDownloadUrl('BasilForge/mgs1-arabic', 'MGS1_Arabic.zip')).toBe(
+      'https://github.com/BasilForge/mgs1-arabic/releases/latest/download/MGS1_Arabic.zip',
+    );
   });
 });

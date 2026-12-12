@@ -1,0 +1,55 @@
+---
+/** The translations wing: every Arabic game translation as a poster. Arabic only. */
+import Base from '../../../layouts/Base.astro';
+import WingShell from '../../../components/WingShell.astro';
+import CatalogToolbar from '../../../components/CatalogToolbar.astro';
+import PosterCard from '../../../components/PosterCard.astro';
+import { countLabel, pageTitle } from '../../../i18n/ui';
+import { platformLabels, translations, type Platform } from '../../../translations';
+import { TOOLBAR_MIN } from '../../../lib/catalog';
+
+const list = [...translations].sort((a, b) => b.addedAt.localeCompare(a.addedAt));
+const platforms = [...new Set(list.flatMap((t) => t.platforms))] as Platform[];
+const statuses = [...new Set(list.map((t) => (t.status.done ? 'done' : 'wip')))];
+const facets = [
+  ...platforms.map((p) => ({ id: p, label: platformLabels[p], group: 'platform' })),
+  ...statuses.map((s) => ({ id: s, label: s === 'done' ? 'مكتملة' : 'قيد العمل', group: 'status' })),
+];
+const title = 'تعريباتي';
+---
+
+<Base
+  lang="ar"
+  title={pageTitle(title, 'ar')}
+  description="ألعاب كاملة بالعربي، مجانية: المكالمات والمشاهد والقوائم وحتى الكتابة اللي في الصور."
+  path="/ar/translations/"
+  ogImage="/media/mgs1/og.jpg"
+  arabicOnly
+>
+  <WingShell lang="ar" title={title} sub={`${countLabel(list.length, 'translation', 'ar')} · كلها مجانية`}>
+    <div data-catalog>
+      {list.length >= TOOLBAR_MIN && <CatalogToolbar lang="ar" kind="translation" total={list.length} facets={facets} downloadsSort={false} />}
+      <ul class="poster-grid" data-grid>
+        {list.map((t) => <PosterCard t={t} />)}
+      </ul>
+    </div>
+  </WingShell>
+</Base>
+
+<style>
+  .poster-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    gap: 22px 18px;
+  }
+
+  @media (max-width: 620px) {
+    .poster-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 12px;
+    }
+  }
+</style>

@@ -1,0 +1,125 @@
+---
+/** A picture from the game redrawn in Arabic; a click (or tap) shows the English original in its place. */
+interface Props {
+  slug: string;
+  id: string;
+  caption: string;
+}
+
+const { slug, id, caption } = Astro.props;
+const src = (lang: string) => `/media/${slug}/p-${id}-${lang}.png`;
+---
+
+<button class="pair card" type="button" aria-pressed="false" aria-label={`${caption}: اضغط لعرض الأصل الإنجليزي`} data-pair>
+  <span class="pimg">
+    <img class="ar" src={src('ar')} alt={`${caption} بالعربي`} loading="lazy" decoding="async" />
+    <img class="en" src={src('en')} alt={`${caption} بالإنجليزي`} loading="lazy" decoding="async" />
+  </span>
+  <span class="pcap">
+    <b>{caption}</b>
+    <i class="lbl-ar">عربي</i>
+    <i class="lbl-en">الأصل</i>
+  </span>
+</button>
+
+<style>
+  .pair {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    font: inherit;
+    color: var(--text);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .pair:focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+  }
+
+  .pimg {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 3 / 1;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .pimg img {
+    grid-area: 1 / 1;
+    max-width: 92%;
+    max-height: 80%;
+    image-rendering: pixelated;
+    transition: opacity 250ms ease;
+  }
+
+  .pimg .en,
+  .pair.on .ar {
+    opacity: 0;
+  }
+
+  .pair.on .en {
+    opacity: 1;
+  }
+
+  .pcap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .pcap b {
+    flex: 1;
+    font-size: 15px;
+  }
+
+  .pcap i {
+    font-style: normal;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 1px 10px;
+    border-radius: 999px;
+  }
+
+  .lbl-ar {
+    background: var(--gold);
+    color: #1a1306;
+  }
+
+  .lbl-en {
+    display: none;
+    background: #fff;
+    color: #111;
+  }
+
+  .pair.on .lbl-ar {
+    display: none;
+  }
+
+  .pair.on .lbl-en {
+    display: inline;
+  }
+
+  /* Only a real pointer shows the original on hover: a phone keeps :hover on the tapped card, which would stop a second
+     tap from bringing the Arabic back. */
+  @media (hover: hover) {
+    .pair:hover .ar {
+      opacity: 0;
+    }
+
+    .pair:hover .en {
+      opacity: 1;
+    }
+
+    .pair:hover .lbl-ar {
+      display: none;
+    }
+
+    .pair:hover .lbl-en {
+      display: inline;
+    }
+  }
+</style>

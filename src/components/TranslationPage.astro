@@ -1,0 +1,477 @@
+---
+/** A translation's own page (Arabic only): download, the redrawn pictures, in-game shots, what is covered, install. */
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import PairCard from './PairCard.astro';
+import Gallery from './Gallery.astro';
+import { pageTitle } from '../i18n/ui';
+import { formatBytes } from '../lib/format';
+import type { RichText, Translation } from '../translations/types';
+
+interface Props {
+  t: Translation;
+  /** The patch file's size. */
+  bytes: number;
+}
+
+const { t, bytes } = Astro.props;
+/** File and button names between backticks become left-to-right code. */
+const rich = (text: RichText) => text.split('`').map((part, i) => ({ part, code: i % 2 === 1 }));
+const icons: Record<Translation['covers'][number]['icon'], string> = {
+  chat: 'M4 5h16v11H8l-4 4z',
+  image: 'M4 4h16v16H4z M4 15l5-5 4 4 3-3 4 4',
+  lines: 'M5 7h14 M5 12h10 M5 17h7',
+  doc: 'M6 3h9l3 3v15H6z M9 9h6 M9 13h6 M9 17h4',
+};
+---
+
+<Base lang="ar" title={pageTitle(`تعريب ${t.name}`, 'ar')} description={t.lead} path={`/ar/translations/${t.slug}/`} ogImage={`/media/${t.slug}/og.jpg`} arabicOnly>
+  <section class="container hero">
+    <a class="back" href="/ar/translations/"><Icon name="arrow" class="back-arrow" />تعريباتي</a>
+    <div class="top">
+      <div data-reveal>
+        <span class="kicker">{t.status.done ? 'تعريب كامل · مجاني' : `قيد العمل · ${t.status.percent}%`}</span>
+        <h1 class="display-title">{t.name}</h1>
+        <p class="latin" dir="ltr">{t.latinName} · {t.edition.name}</p>
+        <p class="lead">{t.lead}</p>
+      </div>
+      <div class="card dl" data-reveal>
+        <a class="btn btn-primary big" href={t.download.file} download data-translation-download>
+          <Icon name="download" />تحميل التعريب
+        </a>
+        <ul class="meta">
+          <li><span>الإصدار</span><b dir="ltr">v{t.download.version}</b></li>
+          <li><span>الحجم</span><b dir="auto">{formatBytes(bytes, 'ar')}</b></li>
+          <li><span>النسخة</span><b dir="ltr">{t.edition.store} · {t.edition.name}</b></li>
+        </ul>
+        <p class="fine">ما يشتغل إلا على نسختك من اللعبة. الملف فيه فروقات الترجمة بس، وما فيه اللعبة.</p>
+      </div>
+    </div>
+  </section>
+
+  {
+    t.beforeAfter && (
+      <section class="container sec" data-reveal>
+        <figure class="ba" data-ba style="--pos:50%">
+          <img src={`/media/${t.slug}/${t.beforeAfter.ar}`} alt={t.beforeAfter.alt} />
+          <img class="en" src={`/media/${t.slug}/${t.beforeAfter.en}`} alt="" />
+          <span class="tag before">قبل</span>
+          <span class="tag after">بعد</span>
+          <input type="range" min="0" max="100" value="50" dir="ltr" aria-label="اسحب وقارن بين اللعبة الأصلية والتعريب" data-ba-range />
+          <span class="knob" aria-hidden="true">‹ ›</span>
+        </figure>
+        <p class="sub ba-note">أول مكالمة كوديك، نفس اللحظة من اللعبة الأصلية ومن التعريب. اسحب الخط وقارن.</p>
+      </section>
+    )
+  }
+
+  <section class="container sec" data-reveal>
+    <h2 class="display-title">حتى الصور انرسمت بالعربي</h2>
+    <p class="sub">الكتابة اللي جوّا صور اللعبة انرسمت من جديد بنفس أسلوبها. مرّ على الصورة (أو اضغطها في الجوال) وشوف الأصل.</p>
+    <div class="pairs">{t.pairs.map((p) => <PairCard slug={t.slug} id={p.id} caption={p.caption} />)}</div>
+  </section>
+
+  <section class="container sec" data-reveal>
+    <h2 class="display-title">من داخل اللعبة</h2>
+    <Gallery slug={t.slug} shots={t.gallery} />
+  </section>
+
+  <section class="container sec" data-reveal>
+    <h2 class="display-title">وش اللي تعرّب</h2>
+    <div class="covers">
+      {
+        t.covers.map((c) => (
+          <div class="card cover">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d={icons[c.icon]} />
+            </svg>
+            <b>{c.title}</b>
+            <p>{c.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container sec" data-reveal>
+    <h2 class="display-title">التثبيت بثلاث خطوات</h2>
+    <ol class="steps">
+      {
+        t.install.map((step, i) => (
+          <li class="card">
+            <span class="n">{i + 1}</span>
+            <b>{step.title}</b>
+            <p>{rich(step.body).map(({ part, code }) => (code ? <code dir="ltr">{part}</code> : part))}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="container sec info" data-reveal>
+    <div class="card"><h3>تحتاج</h3><p>{rich(t.requires).map(({ part, code }) => (code ? <code dir="ltr">{part}</code> : part))}</p></div>
+    <div class="card"><h3>تبي تشيله؟</h3><p>{rich(t.uninstall).map(({ part, code }) => (code ? <code dir="ltr">{part}</code> : part))}</p></div>
+  </section>
+
+  <p class="container legal">{t.legal}</p>
+</Base>
+
+<script>
+  import { bindBeforeAfter, bindGallery, bindPairs } from '../scripts/gallery';
+
+  document.addEventListener('astro:page-load', () => {
+    bindBeforeAfter(document);
+    bindPairs(document);
+    bindGallery(document);
+  });
+</script>
+
+<style>
+  .hero {
+    padding-top: clamp(20px, 4vw, 40px);
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    margin-bottom: 22px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 15px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 160ms ease, border-color 160ms ease;
+  }
+
+  /* on this right-to-left page the arrow already points back, toward the start */
+  .back :global(.back-arrow) {
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+
+  .back:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+
+  .top {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+  }
+
+  .kicker {
+    display: inline-block;
+    background: rgb(111 227 176 / 0.12);
+    color: #7fe8b9;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 3px 14px;
+    border-radius: 999px;
+  }
+
+  h1 {
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 1.15;
+    margin-top: 10px;
+  }
+
+  .latin {
+    text-align: right;
+    font: 600 13px Inter, sans-serif;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 4px 0 16px;
+  }
+
+  .lead {
+    font-size: clamp(17px, 1.6vw, 20px);
+    color: var(--muted);
+    max-width: 34ch;
+    line-height: 1.8;
+  }
+
+  .dl {
+    padding: 26px;
+  }
+
+  .big {
+    width: 100%;
+    justify-content: center;
+    min-height: 58px;
+    font-size: 18px;
+    gap: 10px;
+  }
+
+  .big :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+
+  .meta {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0 0;
+    display: grid;
+    gap: 2px;
+  }
+
+  .meta li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 2px;
+    border-top: 1px solid var(--border);
+    font-size: 15px;
+  }
+
+  .meta span,
+  .fine {
+    color: var(--muted);
+  }
+
+  .fine {
+    font-size: 13px;
+    margin-top: 12px;
+    line-height: 1.7;
+  }
+
+  .sec {
+    margin-top: clamp(48px, 7vw, 84px);
+  }
+
+  /* The before/after slider: the English shot on the left, cut at --pos, over the Arabic one; the line and knob
+     follow a transparent range input that covers the picture (mouse, touch and arrow keys for free). */
+  .ba {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 960 / 420;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #000;
+  }
+
+  .ba img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .ba .en {
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  }
+
+  .ba::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 2px;
+    margin-left: -1px;
+    background: var(--gold);
+    box-shadow: 0 0 14px rgb(233 184 96 / 0.55);
+    pointer-events: none;
+  }
+
+  .ba input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+
+  .ba .knob {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: var(--pos);
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: rgb(8 7 15 / 0.8);
+    color: var(--gold);
+    font-weight: 700;
+    pointer-events: none;
+  }
+
+  .ba input:focus-visible + .knob {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+  }
+
+  .ba .tag {
+    position: absolute;
+    top: 12px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: rgb(8 7 15 / 0.75);
+    font-size: 13px;
+    font-weight: 600;
+    pointer-events: none;
+  }
+
+  .ba .before {
+    left: 12px;
+  }
+
+  .ba .after {
+    right: 12px;
+    color: var(--gold);
+  }
+
+  .ba-note {
+    margin-top: 12px;
+    text-align: center;
+  }
+
+  .sec h2 {
+    font-size: clamp(30px, 3.4vw, 44px);
+    margin-bottom: 18px;
+  }
+
+  .sub {
+    color: var(--muted);
+    margin: -6px 0 18px;
+    max-width: 60ch;
+  }
+
+  .pairs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .covers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .cover {
+    padding: 22px;
+  }
+
+  .cover svg {
+    width: 30px;
+    height: 30px;
+    color: var(--accent-text);
+    margin-bottom: 12px;
+  }
+
+  .cover b,
+  .steps b {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+
+  .cover p,
+  .steps p,
+  .info p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
+  }
+
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .steps li {
+    padding: 24px;
+  }
+
+  .n {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  code {
+    font: 13px ui-monospace, Consolas, monospace;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1px 6px;
+    color: var(--text);
+  }
+
+  .info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .info .card {
+    padding: 22px;
+  }
+
+  .info h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  .legal {
+    color: var(--muted);
+    font-size: 13px;
+    opacity: 0.75;
+    text-align: center;
+    margin-top: clamp(40px, 6vw, 64px);
+    padding-bottom: 56px;
+  }
+
+  @media (max-width: 900px) {
+    .top,
+    .info {
+      grid-template-columns: 1fr;
+    }
+
+    .pairs,
+    .covers {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .steps {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .pairs,
+    .covers {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

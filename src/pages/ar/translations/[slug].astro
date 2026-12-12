@@ -1,0 +1,16 @@
+---
+import { statSync } from 'node:fs';
+import { join } from 'node:path';
+import TranslationPage from '../../../components/TranslationPage.astro';
+import { getTranslation, translations } from '../../../translations';
+
+export function getStaticPaths() {
+  return translations.map((t) => ({ params: { slug: t.slug } }));
+}
+
+const t = getTranslation(Astro.params.slug!)!;
+// The size shown is the file's own, so it never drifts from what visitors download.
+const bytes = statSync(join(process.cwd(), 'public', t.download.file)).size;
+---
+
+<TranslationPage t={t} bytes={bytes} />

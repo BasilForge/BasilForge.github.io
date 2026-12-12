@@ -21,6 +21,10 @@ export interface Project {
   summary: Localized;
   logo: string;
   ogImage: string;
+  /** ISO date the tool joined the site, for "newest first" in the tools wing. */
+  addedAt: string;
+  /** The tools wing's filter chip; the chips appear only once tools have one. */
+  category?: Localized;
   hero: { image: string; alt: Localized };
   video?: { src: string; poster: string; width: number; height: number };
   features: Feature[];

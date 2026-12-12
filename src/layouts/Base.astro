@@ -21,12 +21,14 @@ interface Props {
   ogImage?: string;
   /** The other language's page when it is not the twin of `path` (the 404 page has none). */
   altHref?: string;
+  /** A page with no English twin: no English alternate, and the language link goes to the English home. */
+  arabicOnly?: boolean;
 }
 
-const { lang, title, description, path, ogImage = '/media/kairos/og.png', altHref } = Astro.props;
+const { lang, title, description, path, ogImage = '/media/kairos/og.png', altHref, arabicOnly = false } = Astro.props;
 const site = Astro.site!;
 const url = new URL(path, site).href;
-const other = altHref ?? altPath(path, lang);
+const other = arabicOnly ? '/' : (altHref ?? altPath(path, lang));
 const enPath = lang === 'en' ? path : other;
 const arPath = lang === 'ar' ? path : other;
 const image = new URL(ogImage, site).href;
@@ -45,9 +47,9 @@ const image = new URL(ogImage, site).href;
     <link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/icon-180.png" />
     <link rel="canonical" href={url} />
-    <link rel="alternate" hreflang="en" href={new URL(enPath, site).href} />
+    {!arabicOnly && <link rel="alternate" hreflang="en" href={new URL(enPath, site).href} />}
     <link rel="alternate" hreflang="ar" href={new URL(arPath, site).href} />
-    <link rel="alternate" hreflang="x-default" href={new URL(enPath, site).href} />
+    {!arabicOnly && <link rel="alternate" hreflang="x-default" href={new URL(enPath, site).href} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="BasilForge" />
     <meta property="og:title" content={title} />
@@ -74,7 +76,7 @@ const image = new URL(ogImage, site).href;
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
     <EnterGate lang={lang} />
     <script>
       import { startReveal } from '../scripts/reveal';

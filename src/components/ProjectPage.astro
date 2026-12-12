@@ -6,7 +6,7 @@ import Feature from './Feature.astro';
 import Shot from './Shot.astro';
 import Icon from './Icon.astro';
 import LiveStats from './LiveStats.astro';
-import { localePath, t, type Lang } from '../i18n/ui';
+import { localePath, pageTitle, t, type Lang } from '../i18n/ui';
 import { LATEST_SETUP_URL, type KairosStats } from '../lib/github';
 import type { Project } from '../projects';
 
@@ -22,7 +22,7 @@ const s = t(lang);
 
 <Base
   lang={lang}
-  title={`${project.name} · BasilForge`}
+  title={pageTitle(project.name, lang)}
   description={project.tagline[lang]}
   path={localePath(lang, `/${project.slug}/`)}
   ogImage={project.ogImage}

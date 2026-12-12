@@ -16,6 +16,7 @@ export const kairos: Project = {
     ar: 'يحتفظ كايروس بآخر دقائق لعبك جاهزة. اضغط زرّك أو قل جملتك فيُحفظ المقطع، ثم قصّه وأضف له ترجمة وشاركه دون أن تغادر البرنامج.',
   },
   logo: '/media/kairos/logo-dark.png',
+  addedAt: '2026-11-01',
   ogImage: '/media/kairos/og.png',
   hero: {
     image: 'status',

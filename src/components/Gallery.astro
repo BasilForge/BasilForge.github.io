@@ -1,0 +1,165 @@
+---
+/** In-game shots in a grid; a click opens one large, with arrows to move through them. */
+interface Props {
+  slug: string;
+  shots: { id: string; caption: string }[];
+}
+
+const { slug, shots } = Astro.props;
+const file = (id: string, size = '') => `/media/${slug}/g-${id}${size}.webp`;
+---
+
+<div class="gal" data-gallery>
+  {
+    shots.map((s) => (
+      <button class="shot" type="button" data-shot data-src={file(s.id)} data-caption={s.caption}>
+        <img
+          src={file(s.id, '-640')}
+          srcset={`${file(s.id, '-640')} 640w, ${file(s.id)} 1280w`}
+          sizes="(min-width: 900px) 300px, 46vw"
+          alt={s.caption}
+          width="640"
+          height="360"
+          loading="lazy"
+          decoding="async"
+        />
+        <span>{s.caption}</span>
+      </button>
+    ))
+  }
+  <dialog class="lb" aria-label="عرض اللقطة" data-lightbox>
+    <img alt="" width="1280" height="720" data-lb-img />
+    <p data-lb-caption></p>
+    <button class="x" type="button" aria-label="إغلاق" data-lb-close>✕</button>
+    <button class="nv prev" type="button" aria-label="السابقة" data-lb-prev>›</button>
+    <button class="nv next" type="button" aria-label="التالية" data-lb-next>‹</button>
+  </dialog>
+</div>
+
+<style>
+  .gal {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  .shot {
+    position: relative;
+    display: block;
+    padding: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #000;
+    color: var(--text);
+    font: inherit;
+    cursor: zoom-in;
+  }
+
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform 350ms ease;
+  }
+
+  .shot:hover img {
+    transform: scale(1.04);
+  }
+
+  .shot span {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 22px 12px 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: start;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.85));
+  }
+
+  .shot:focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+  }
+
+  /* The open shot fits the screen on any window (a laptop at 1366×650, a phone held sideways), and its buttons sit
+     over the picture so they never fall outside the screen. */
+  .lb {
+    width: min(1280px, 94vw);
+    max-width: none;
+    max-height: none;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    overflow: visible;
+    color: var(--text);
+  }
+
+  .lb[open] {
+    display: grid;
+    justify-items: center;
+  }
+
+  .lb::backdrop {
+    background: rgb(4 4 10 / 0.88);
+    backdrop-filter: blur(4px);
+  }
+
+  .lb img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100dvh - 64px);
+    border-radius: 14px;
+  }
+
+  .lb p {
+    text-align: center;
+    margin-top: 8px;
+    font-weight: 600;
+  }
+
+  .lb button {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: rgb(8 7 15 / 0.72);
+    color: var(--text);
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  .lb .x {
+    top: 8px;
+    left: 8px;
+  }
+
+  .lb .nv {
+    top: calc(50% - 36px);
+  }
+
+  .lb .prev {
+    right: 8px;
+  }
+
+  .lb .next {
+    left: 8px;
+  }
+
+  @media (max-width: 900px) {
+    .gal {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shot:hover img {
+      transform: none;
+    }
+  }
+</style>

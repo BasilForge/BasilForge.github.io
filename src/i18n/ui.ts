@@ -3,10 +3,11 @@ import { formatCount } from '../lib/format';
 export type Lang = 'en' | 'ar';
 
 const en = {
+  brand: 'Samar',
   'nav.lang': 'العربية',
-  'nav.github': 'BasilForge on GitHub',
+  'nav.github': 'Samar on GitHub',
   'nav.discord': 'Kairos Discord server',
-  'nav.home': 'BasilForge home',
+  'nav.home': 'Samar home',
   'nav.label': 'Main',
   'nav.skip': 'Skip to content',
   'gate.enter': 'Click to enter',
@@ -17,7 +18,7 @@ const en = {
   details: 'Details',
   'card.downloads': 'downloads on GitHub',
   'home.title': 'My Works',
-  'home.description': 'Works by BasilForge, starting with Kairos: instant replay for Windows games.',
+  'home.description': 'Works by Samar, starting with Kairos: instant replay for Windows games.',
   'page.version': 'Version',
   'page.released': 'Released',
   'page.size': 'Size',
@@ -44,7 +45,7 @@ const en = {
   'wing.back': 'Back to my works',
   'tools.title': 'My tools',
   'tools.free': 'all free',
-  'tools.description': 'Free Windows tools by BasilForge, starting with Kairos.',
+  'tools.description': 'Free Windows tools by Samar, starting with Kairos.',
   'catalog.search': 'Search',
   'catalog.sort': 'Sort',
   'catalog.all': 'All',
@@ -56,8 +57,9 @@ const en = {
 type Ui = Record<keyof typeof en, string>;
 
 const ar: Ui = {
+  brand: 'سَمَر',
   'nav.lang': 'English',
-  'nav.github': 'BasilForge على جيت هاب',
+  'nav.github': 'سَمَر على جيت هاب',
   'nav.discord': 'سيرفر كايروس في ديسكورد',
   'nav.home': 'الصفحة الرئيسية',
   'nav.label': 'الروابط',
@@ -70,7 +72,7 @@ const ar: Ui = {
   details: 'التفاصيل',
   'card.downloads': 'تحميل من جيت هاب',
   'home.title': 'أعمالي',
-  'home.description': 'أعمال BasilForge، وأولها كايروس: إعادة فورية لألعاب ويندوز.',
+  'home.description': 'أعمال سَمَر، وأولها كايروس: إعادة فورية لألعاب ويندوز.',
   'page.version': 'الإصدار',
   'page.released': 'تاريخ النشر',
   'page.size': 'الحجم',
@@ -97,7 +99,7 @@ const ar: Ui = {
   'wing.back': 'رجوع لأعمالي',
   'tools.title': 'أدواتي',
   'tools.free': 'كلها مجانية',
-  'tools.description': 'أدوات ويندوز مجانية من BasilForge، وأولها كايروس.',
+  'tools.description': 'أدوات ويندوز مجانية من سَمَر، وأولها كايروس.',
   'catalog.search': 'ابحث في',
   'catalog.all': 'الكل',
   'catalog.sort': 'الترتيب',
@@ -145,8 +147,7 @@ export function countLabel(n: number, noun: CountNoun, lang: Lang): string {
   return `${num} ${rule === 'few' ? forms.few : forms.other}`;
 }
 
-/** The tab title: Arabic pages carry the Arabic name صياغة, English ones BasilForge. */
+/** The tab title: the page's name, then the site's (سَمَر on Arabic pages, Samar on English ones). */
 export function pageTitle(name: string | null, lang: Lang): string {
-  if (lang === 'ar') return name ? `${name} · صياغة` : 'BasilForge · صياغة';
-  return name ? `${name} · BasilForge` : 'BasilForge';
+  return name ? `${name} · ${ui[lang].brand}` : ui[lang].brand;
 }

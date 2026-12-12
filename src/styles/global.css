@@ -1,16 +1,17 @@
 :root {
-  /* night under the moon: the header scene's blacks, its crystal blue, its bonfire gold */
-  --bg: #08070f;
-  --surface: #13121f;
-  --surface-2: #1b1a2b;
-  --border: rgba(168, 180, 255, 0.14);
-  --text: #eceefe;
-  --muted: #a9aecb;
-  --accent: #4a63e0;
-  --accent-hover: #5a74f2;
-  --on-accent: #ffffff;
-  --accent-text: #a3b8ff;
+  /* سَمَر, moon night: the header scene's dim navy, its fire's gold and its crystals' sky blue */
+  --bg: #171c2e;
+  --surface: #20263d;
+  --surface-2: #2a314c;
+  --border: rgba(170, 195, 255, 0.14);
+  --text: #e9edf8;
+  --muted: #a7b0cb;
+  --accent: #e9b860;
+  --accent-hover: #f2c677;
+  --on-accent: #1d1405;
+  --accent-text: #93d3f2;
   --gold: #e9b860;
+  --sand: #f4e6c8;
 
   --radius: 14px;
   --radius-lg: 22px;
@@ -34,7 +35,7 @@ html {
 
 body {
   margin: 0;
-  background: radial-gradient(ellipse 80% 60% at 50% 0%, #121633 0%, transparent 70%) no-repeat, var(--bg);
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, #1f2a4d 0%, transparent 70%) no-repeat, var(--bg);
   color: var(--text);
   font-family: var(--font-latin);
   font-size: 17px;
@@ -138,13 +139,13 @@ a:hover {
 .btn-primary {
   background: var(--accent);
   color: var(--on-accent);
-  box-shadow: 0 0 0 1px rgb(163 184 255 / 0.25), 0 8px 28px -8px rgb(74 99 224 / 0.75);
+  box-shadow: 0 0 0 1px rgb(147 211 242 / 0.25), 0 8px 28px -8px rgb(233 184 96 / 0.75);
 }
 
 .btn-primary:hover {
   background: var(--accent-hover);
   color: var(--on-accent);
-  box-shadow: 0 0 0 1px rgb(163 184 255 / 0.4), 0 10px 36px -6px rgb(90 116 242 / 0.95);
+  box-shadow: 0 0 0 1px rgb(147 211 242 / 0.4), 0 10px 36px -6px rgb(242 198 119 / 0.95);
 }
 
 .btn-ghost {
@@ -268,16 +269,16 @@ main {
   overflow-x: clip; /* full-width glows never widen the page */
 }
 
-/* titles in the scene's own light: Cinzel / Ruqaa, white at the top fading into crystal blue */
+/* titles in the scene's own light: Cinzel / Ruqaa, moonlit cream into fire gold, with a touch of crystal sky at the foot */
 .display-title {
   font-family: 'Cinzel', serif;
   font-weight: 800;
   letter-spacing: 0.04em;
-  background: linear-gradient(180deg, #ffffff 0%, #cfe0ff 35%, #7f9cff 75%, #4a63e0 100%);
+  background: linear-gradient(180deg, #fff6e0 0%, #f3cf86 40%, #e9b860 70%, #8fc9f0 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 4px 22px rgb(74 99 224 / 0.4));
+  filter: drop-shadow(0 4px 22px rgb(233 184 96 / 0.35));
 }
 
 :lang(ar) .display-title {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { altPath, countLabel, localePath, pageTitle, t } from '../src/i18n/ui';
+import { altPath, countLabel, localePath, pageTitle, t, ui } from '../src/i18n/ui';
 
 describe('altPath', () => {
   it('points each page at its twin in the other language', () => {
@@ -47,10 +47,14 @@ describe('countLabel', () => {
 });
 
 describe('pageTitle', () => {
-  it('ends Arabic titles in صياغة and English ones in BasilForge', () => {
-    expect(pageTitle(null, 'ar')).toBe('BasilForge · صياغة');
-    expect(pageTitle('تعريباتي', 'ar')).toBe('تعريباتي · صياغة');
-    expect(pageTitle(null, 'en')).toBe('BasilForge');
-    expect(pageTitle('Kairos', 'en')).toBe('Kairos · BasilForge');
+  it('ends Arabic titles in سَمَر and English ones in Samar', () => {
+    expect(pageTitle(null, 'ar')).toBe('سَمَر');
+    expect(pageTitle('تعريباتي', 'ar')).toBe('تعريباتي · سَمَر');
+    expect(pageTitle(null, 'en')).toBe('Samar');
+    expect(pageTitle('Kairos', 'en')).toBe('Kairos · Samar');
+  });
+
+  it('no longer names the site BasilForge or صياغة anywhere a visitor reads', () => {
+    expect(JSON.stringify(ui)).not.toMatch(/BasilForge|صياغة/);
   });
 });

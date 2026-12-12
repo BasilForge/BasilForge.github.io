@@ -51,17 +51,17 @@ const image = new URL(ogImage, site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#08070f" />
+    <meta name="theme-color" content="#171c2e" />
     <!-- a new file name for each new mark: browsers keep tab icons in a cache of their own -->
-    <link rel="icon" href="/icon-crystal.svg" type="image/svg+xml" />
-    <link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32" />
-    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <link rel="icon" href="/icon-samar.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-samar-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/icon-samar-180.png" />
     <link rel="canonical" href={url} />
     {!arabicOnly && <link rel="alternate" hreflang="en" href={new URL(enPath, site).href} />}
     <link rel="alternate" hreflang="ar" href={new URL(arPath, site).href} />
     {!arabicOnly && <link rel="alternate" hreflang="x-default" href={new URL(arPath, site).href} />}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="BasilForge" />
+    <meta property="og:site_name" content={t(lang).brand} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />

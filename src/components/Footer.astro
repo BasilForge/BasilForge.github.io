@@ -1,7 +1,7 @@
 ---
 import Mark from './Mark.astro';
 import { DISCORD_URL, GITHUB_PROFILE_URL } from '../lib/links';
-import type { Lang } from '../i18n/ui';
+import { t, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -12,7 +12,7 @@ const { lang } = Astro.props;
 
 <footer class="site-footer">
   <div class="container row">
-    <p class="brand"><Mark size={22} /><span>{lang === 'ar' ? 'BasilForge · صياغة' : 'BasilForge'}</span></p>
+    <p class="brand"><Mark size={22} /><span>{t(lang).brand}</span></p>
     <p class="links">
       <a href={GITHUB_PROFILE_URL}>GitHub</a>
       <a href={DISCORD_URL}>Discord</a>

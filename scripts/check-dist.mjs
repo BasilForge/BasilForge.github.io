@@ -26,6 +26,9 @@ for (const page of [...pages, ...arabicOnly, '404.html']) {
   const file = join(dist, page);
   if (!existsSync(file)) continue;
   const html = readFileSync(file, 'utf8');
+  // The site is سَمَر / Samar: the old names stay only in links (the GitHub account), and the tab icon is the new mark.
+  if (/BasilForge|صياغة/.test(html.replace(/href="[^"]*"/g, ''))) problems.push(`${page}: still shows the old name BasilForge or صياغة`);
+  if (!html.includes('href="/icon-samar.svg"')) problems.push(`${page}: the tab icon is not the السمر mark`);
   // The site opens in Arabic: a first visit to the English home goes to /ar/, unless the visitor chose English.
   const toArabic = html.includes("location.replace('/ar/')");
   if (page === 'index.html' ? !toArabic : toArabic)

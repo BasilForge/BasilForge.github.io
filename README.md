@@ -1,6 +1,6 @@
 # BasilForge
 
-The site at https://basilforge.github.io: free Windows tools for players, in English and Arabic, and Arabic game translations (صياغة), in Arabic only. The home page has two doors: Tools (`/tools/`, `/ar/tools/`) and Translations (`/ar/translations/`). Built with Astro and published to GitHub Pages on every push to `main` and once a day.
+The site at https://basilforge.github.io, سَمَر (Samar): Windows tools for players, in English and Arabic, and Arabic game translations, in Arabic only. The home page has two doors: Tools (`/tools/`, `/ar/tools/`) and Translations (`/ar/translations/`). Built with Astro and published to GitHub Pages on every push to `main` and once a day.
 
 Add a tool: `src/projects/<slug>.ts` (like `kairos.ts`, with `addedAt`), a line in `src/projects/index.ts`, and its pictures in `public/media/<slug>/`. The tools wing shows Kairos's GitHub release numbers for every tool today (`src/components/ToolsPage.astro`): a second tool with a download needs its own repository and `releaseStatsForBuild` first.
 

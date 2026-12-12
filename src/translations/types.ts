@@ -22,7 +22,8 @@ export interface Translation {
   addedAt: string;
   /** The patch, served by this site only (under public/), its name carrying the version: /downloads/<Name>-v<version>.zip */
   download: { version: string; file: string };
-  edition: { store: string; name: string };
+  /** The game the patch works on; build is the store's update the patch was tested on. */
+  edition: { store: string; name: string; build?: string };
   lead: string;
   /** File name under /media/<slug>/: a 3:4 picture with a dark lower part for the title. */
   poster: string;

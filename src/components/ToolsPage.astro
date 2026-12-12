@@ -26,7 +26,7 @@ const facets = [...new Map(tools.flatMap((p) => (p.category ? [[p.category.en.to
 ---
 
 <Base lang={lang} title={pageTitle(s['tools.title'], lang)} description={s['tools.description']} path={localePath(lang, '/tools/')}>
-  <WingShell lang={lang} title={s['tools.title']} sub={`${countLabel(tools.length, 'tool', lang)} · ${s['tools.free']}`}>
+  <WingShell lang={lang} title={s['tools.title']} sub={countLabel(tools.length, 'tool', lang)}>
     <div data-catalog>
       {tools.length >= TOOLBAR_MIN && <CatalogToolbar lang={lang} kind="tool" total={tools.length} facets={facets} downloadsSort />}
       <ul class="tool-grid" data-grid>

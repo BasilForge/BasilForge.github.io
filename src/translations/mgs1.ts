@@ -9,7 +9,7 @@ export const mgs1: Translation = {
   addedAt: '2026-12-12',
   download: { version: '1.0', file: '/downloads/MGS1_Arabic-v1.0.zip' },
   beforeAfter: { en: 'ba-codec-en.webp', ar: 'ba-codec-ar.webp', alt: 'أول مكالمة كوديك بالعربي: «ما الوضع يا سنيك؟»' },
-  edition: { store: 'Steam', name: 'Master Collection' },
+  edition: { store: 'Steam', name: 'Master Collection', build: '20872173' },
   lead: 'العب ميتال قير الأولى كلها بالعربي: المكالمات، والمشاهد، والقوائم، وحتى الكتابة الصغيرة.',
   poster: 'poster.webp',
   pairs: [
@@ -39,9 +39,9 @@ export const mgs1: Translation = {
   install: [
     { title: 'انسخ المجلد', body: 'حط مجلد `MGS1_Arabic` داخل مجلد اللعبة، اللي فيه `windata`.' },
     { title: 'شغّل التثبيت', body: 'اضغط `Install.bat` مرتين، والأداة تعرّب اللعبة بنفسها.' },
-    { title: 'اختر النسخة الأمريكية', body: 'من قائمة اللعبة اختر `US`، وخلّ «الدقة العالية» شغّالة عشان تطلع الصور بالعربي.' },
+    { title: 'اضبط اللعبة', body: 'قبل ما تبدأ اختر النسخة الأمريكية `METAL GEAR SOLID - US`، ومن الإعدادات شغّل الدقة العالية `High resolution`، عشان يطلع النص والصور بالعربي.' },
   ],
-  requires: 'Metal Gear Solid من مجموعة Master Collection على Steam، محدّثة وبدون تعديلات، على ويندوز.',
+  requires: 'نسخة Steam على ويندوز، لحالها أو ضمن مجموعة Master Collection Vol. 1، على آخر تحديث وبدون تعديلات.',
   uninstall: 'شغّل `Uninstall.bat` وترجع اللعبة زي ما كانت. أو من Steam اختر `Verify integrity`.',
-  legal: 'Metal Gear Solid علامة تجارية لـ Konami. هذا تعريب جماهيري مجاني وغير رسمي.',
+  legal: 'Metal Gear Solid علامة تجارية لـ Konami. هذا تعريب جماهيري غير رسمي، والملف فيه فروقات الترجمة بس وما فيه اللعبة.',
 };

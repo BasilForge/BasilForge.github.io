@@ -21,12 +21,12 @@ const title = 'تعريباتي';
 <Base
   lang="ar"
   title={pageTitle(title, 'ar')}
-  description="ألعاب كاملة بالعربي، مجانية: المكالمات والمشاهد والقوائم وحتى الكتابة اللي في الصور."
+  description="ألعاب كاملة بالعربي: المكالمات والمشاهد والقوائم وحتى الكتابة اللي في الصور."
   path="/ar/translations/"
   ogImage="/media/mgs1/og.jpg"
   arabicOnly
 >
-  <WingShell lang="ar" title={title} sub={`${countLabel(list.length, 'translation', 'ar')} · كلها مجانية`}>
+  <WingShell lang="ar" title={title} sub={countLabel(list.length, 'translation', 'ar')}>
     <div data-catalog>
       {list.length >= TOOLBAR_MIN && <CatalogToolbar lang="ar" kind="translation" total={list.length} facets={facets} downloadsSort={false} />}
       <ul class="poster-grid" data-grid>

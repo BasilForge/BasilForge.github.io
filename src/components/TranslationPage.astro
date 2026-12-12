@@ -1,5 +1,5 @@
 ---
-/** A translation's own page (Arabic only): download, the redrawn pictures, in-game shots, what is covered, install. */
+/** A translation's own page (Arabic only): download and the game it needs, how to install it, then the redrawn pictures, in-game shots and what is covered. */
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import PairCard from './PairCard.astro';
@@ -30,7 +30,7 @@ const icons: Record<Translation['covers'][number]['icon'], string> = {
     <a class="back" href="/ar/translations/"><Icon name="arrow" class="back-arrow" />تعريباتي</a>
     <div class="top">
       <div data-reveal>
-        <span class="kicker">{t.status.done ? 'تعريب كامل · مجاني' : `قيد العمل · ${t.status.percent}%`}</span>
+        <span class="kicker">{t.status.done ? 'تعريب كامل' : `قيد العمل · ${t.status.percent}%`}</span>
         <h1 class="display-title">{t.name}</h1>
         <p class="latin" dir="ltr">{t.latinName} · {t.edition.name}</p>
         <p class="lead">{t.lead}</p>
@@ -42,11 +42,28 @@ const icons: Record<Translation['covers'][number]['icon'], string> = {
         <ul class="meta">
           <li><span>الإصدار</span><b dir="ltr">v{t.download.version}</b></li>
           <li><span>الحجم</span><b dir="auto">{formatBytes(bytes, 'ar')}</b></li>
-          <li><span>النسخة</span><b dir="ltr">{t.edition.store} · {t.edition.name}</b></li>
+          <li><span>النسخة المتوافقة</span><b dir="ltr">{t.edition.store} · {t.edition.name}</b></li>
+          {t.edition.build && <li><span>تحديث اللعبة</span><b dir="ltr">Build {t.edition.build}</b></li>}
         </ul>
-        <p class="fine">ما يشتغل إلا على نسختك من اللعبة. الملف فيه فروقات الترجمة بس، وما فيه اللعبة.</p>
+        <p class="fine">{rich(t.requires).map(({ part, code }) => (code ? <code dir="ltr">{part}</code> : part))}</p>
       </div>
     </div>
+  </section>
+
+  <section class="container sec" data-reveal>
+    <h2 class="display-title">طريقة التثبيت</h2>
+    <ol class="steps">
+      {
+        t.install.map((step, i) => (
+          <li class="card">
+            <span class="n">{i + 1}</span>
+            <b>{step.title}</b>
+            <p>{rich(step.body).map(({ part, code }) => (code ? <code dir="ltr">{part}</code> : part))}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="uninstall">تبي تشيله؟ {rich(t.uninstall).map(({ part, code }) => (code ? <code dir="ltr">{part}</code> : part))}</p>
   </section>
 
   {
@@ -93,25 +110,6 @@ const icons: Record<Translation['covers'][number]['icon'], string> = {
     </div>
   </section>
 
-  <section class="container sec" data-reveal>
-    <h2 class="display-title">التثبيت بثلاث خطوات</h2>
-    <ol class="steps">
-      {
-        t.install.map((step, i) => (
-          <li class="card">
-            <span class="n">{i + 1}</span>
-            <b>{step.title}</b>
-            <p>{rich(step.body).map(({ part, code }) => (code ? <code dir="ltr">{part}</code> : part))}</p>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
-
-  <section class="container sec info" data-reveal>
-    <div class="card"><h3>تحتاج</h3><p>{rich(t.requires).map(({ part, code }) => (code ? <code dir="ltr">{part}</code> : part))}</p></div>
-    <div class="card"><h3>تبي تشيله؟</h3><p>{rich(t.uninstall).map(({ part, code }) => (code ? <code dir="ltr">{part}</code> : part))}</p></div>
-  </section>
 
   <p class="container legal">{t.legal}</p>
 </Base>
@@ -164,7 +162,7 @@ const icons: Record<Translation['covers'][number]['icon'], string> = {
     display: grid;
     grid-template-columns: 1.25fr 1fr;
     gap: clamp(24px, 4vw, 56px);
-    align-items: center;
+    align-items: start;
   }
 
   .kicker {
@@ -385,14 +383,14 @@ const icons: Record<Translation['covers'][number]['icon'], string> = {
   }
 
   .cover p,
-  .steps p,
-  .info p {
+  .steps p {
     color: var(--muted);
     font-size: 15px;
     line-height: 1.8;
     margin: 0;
   }
 
+  /* how to install: its own section, the first thing under the download */
   .steps {
     list-style: none;
     padding: 0;
@@ -419,28 +417,21 @@ const icons: Record<Translation['covers'][number]['icon'], string> = {
     margin-bottom: 12px;
   }
 
+  .uninstall {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 14px 2px 0;
+  }
+
   code {
+    white-space: nowrap; /* a file or menu name never splits across lines */
     font: 13px ui-monospace, Consolas, monospace;
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 6px;
     padding: 1px 6px;
     color: var(--text);
-  }
-
-  .info {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-
-  .info .card {
-    padding: 22px;
-  }
-
-  .info h3 {
-    font-size: 18px;
-    margin-bottom: 6px;
   }
 
   .legal {
@@ -453,8 +444,7 @@ const icons: Record<Translation['covers'][number]['icon'], string> = {
   }
 
   @media (max-width: 900px) {
-    .top,
-    .info {
+    .top {
       grid-template-columns: 1fr;
     }
 

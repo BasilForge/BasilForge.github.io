@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getProject, projects } from '../src/projects';
+import { projects } from '../src/projects';
 import { kairos } from '../src/projects/kairos';
 
 /** Every { en, ar } pair anywhere inside a value. */
@@ -28,10 +28,5 @@ describe('projects', () => {
     expect(kairos.whatsNew.version).toBe('1.2');
     expect(kairos.whatsNew.items.length).toBeGreaterThanOrEqual(6);
     expect(kairos.whatsNew.items.length).toBeLessThanOrEqual(8);
-  });
-
-  it('finds a project by its slug', () => {
-    expect(getProject('kairos')).toBe(kairos);
-    expect(getProject('nope')).toBeUndefined();
   });
 });

@@ -17,7 +17,7 @@ interface Props {
 const { lang } = Astro.props;
 const s = t(lang);
 // shortcut: every tool shows Kairos's release numbers, since Kairos is the only tool; give Project its own release
-// (repo + asset) and use releaseStatsForBuild when a second tool arrives.
+// (repo + asset) and let src/lib/github.ts take them when a second tool arrives.
 const stats = await kairosStatsForBuild();
 const tools = [...projects].sort((a, b) => b.addedAt.localeCompare(a.addedAt));
 const facets = [...new Map(tools.flatMap((p) => (p.category ? [[p.category.en.toLowerCase(), p.category[lang]]] : []))).entries()].map(

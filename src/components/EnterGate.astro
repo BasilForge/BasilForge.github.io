@@ -15,7 +15,7 @@ const { lang } = Astro.props;
 const s = t(lang);
 ---
 
-<div class="enter-gate" role="dialog" aria-modal="true" aria-label={s.brand} data-gate>
+<div class="enter-gate" role="dialog" aria-modal="true" aria-label={s.brand} tabindex="-1" data-gate>
   <button type="button" class="enter" data-gate-enter>
     <Mark size={84} />
     <span class="name display-title">{s.brand}</span>
@@ -40,6 +40,11 @@ const s = t(lang);
 
   :global(html.gate) .enter-gate {
     display: grid;
+  }
+
+  /* the focus starts on the entrance itself (see gate.ts); Tab then reaches its buttons */
+  .enter-gate:focus {
+    outline: none;
   }
 
   .enter-gate.leaving {
@@ -109,28 +114,7 @@ const s = t(lang);
 </style>
 
 <script>
-  import { setMusic } from '../scripts/music';
+  import { bindGate } from '../scripts/gate';
 
-  document.addEventListener('astro:page-load', () => {
-    const gate = document.querySelector<HTMLElement>('[data-gate]');
-    if (!gate || !document.documentElement.classList.contains('gate')) return;
-    const enter = (withMusic: boolean) => {
-      try {
-        sessionStorage.setItem('bf-entered', '1');
-      } catch {
-        // storage blocked: the entrance may show again on a reload
-      }
-      setMusic(withMusic);
-      gate.classList.add('leaving');
-      setTimeout(() => document.documentElement.classList.remove('gate'), 600);
-    };
-    gate.querySelector('[data-gate-enter]')?.addEventListener('click', () => enter(true));
-    gate.querySelector('[data-gate-silent]')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      enter(false);
-    });
-    gate.addEventListener('click', (e) => {
-      if (e.target === gate) enter(true);
-    });
-  });
+  document.addEventListener('astro:page-load', () => bindGate(document));
 </script>

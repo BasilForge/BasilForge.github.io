@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
-import { beforeEach, describe, expect, it } from 'vitest';
-import { applyStats } from '../src/scripts/live-stats';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { applyStats, startLiveStats } from '../src/scripts/live-stats';
 import { LATEST_SETUP_URL } from '../src/lib/github';
 
 const fresh = {
@@ -62,5 +62,17 @@ describe('applyStats', () => {
     expect(stat('version')).toBe('v1.0.1');
     expect(stat('downloads')).toBe('769');
     expect(link()).toBe(LATEST_SETUP_URL);
+  });
+});
+
+describe('startLiveStats', () => {
+  it('asks GitHub nothing on a page that shows no numbers', async () => {
+    sessionStorage.clear();
+    document.body.innerHTML = '<p>a translation page</p>';
+    const ask = vi.fn();
+    vi.stubGlobal('fetch', ask);
+    await startLiveStats('ar');
+    vi.unstubAllGlobals();
+    expect(ask).not.toHaveBeenCalled();
   });
 });

@@ -10,9 +10,11 @@ export function formatCount(n: number, lang: Lang): string {
   return new Intl.NumberFormat(locale(lang)).format(n);
 }
 
+/** Whole megabytes, or kilobytes under one megabyte (a text-only patch is often a few hundred). */
 export function formatBytes(bytes: number, lang: Lang): string {
-  const mb = formatCount(Math.round(bytes / 1_048_576), lang);
-  return lang === 'ar' ? `${mb} ميقابايت` : `${mb} MB`;
+  const [unit, en, ar] = bytes < 1_048_576 ? [1024, 'KB', 'كيلوبايت'] : [1_048_576, 'MB', 'ميقابايت'];
+  const n = formatCount(Math.round(bytes / unit), lang);
+  return lang === 'ar' ? `${n} ${ar}` : `${n} ${en}`;
 }
 
 export function formatDate(iso: string, lang: Lang): string {

@@ -8,6 +8,13 @@ describe('formatBytes', () => {
   });
 });
 
+describe('formatBytes under a megabyte', () => {
+  it('shows kilobytes, never "0 MB"', () => {
+    expect(formatBytes(300_000, 'ar')).toBe('293 كيلوبايت');
+    expect(formatBytes(300_000, 'en')).toBe('293 KB');
+  });
+});
+
 describe('formatCount', () => {
   it('groups thousands with Western digits in both languages', () => {
     expect(formatCount(12345, 'en')).toBe('12,345');

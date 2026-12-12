@@ -51,8 +51,12 @@ function save(stats: KairosStats): void {
   }
 }
 
-/** Fresh numbers from GitHub (once an hour per tab); on any failure the page keeps the numbers it was built with. */
+/**
+ * Fresh numbers from GitHub (once an hour per tab); on any failure the page keeps the numbers it was built with.
+ * Pages change without reloading, so this runs on every page after the first with numbers: those without ask nothing.
+ */
 export async function startLiveStats(lang: Lang): Promise<void> {
+  if (!document.querySelector('[data-stat], [data-setup-link]')) return;
   let stats = saved();
   if (!stats) {
     try {

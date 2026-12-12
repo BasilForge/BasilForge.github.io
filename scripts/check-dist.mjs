@@ -1,15 +1,22 @@
 // Checks the built site in dist/: every page there, Arabic pages right to left, language twins linked, every local
 // link and picture present, numbers isolated from the text around them, and no broken values. Exit 1 with the list.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { TOOLBAR_MIN } from '../src/lib/catalog.ts';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const site = 'https://basilforge.github.io';
 const pages = ['index.html', 'ar/index.html', 'kairos/index.html', 'ar/kairos/index.html', 'tools/index.html', 'ar/tools/index.html'];
-// Translation pages exist in Arabic only: no English twin, and the language link goes to the English home.
-const arabicOnly = ['ar/translations/index.html', 'ar/translations/mgs1/index.html'];
-const TOOLBAR_MIN = 9;
+// Translation pages exist in Arabic only: no English twin, and the language link goes to the English home. Each one
+// found in the build is checked, so a new translation needs no line here.
+const translations = join(dist, 'ar/translations');
+const arabicOnly = [
+  'ar/translations/index.html',
+  ...(existsSync(translations) ? readdirSync(translations, { withFileTypes: true }) : [])
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => `ar/translations/${entry.name}/index.html`),
+];
 const problems = [];
 
 function fileFor(url) {

@@ -4,12 +4,12 @@ import Icon from './Icon.astro';
 import { localePath, t, type Lang } from '../i18n/ui';
 import { formatCount } from '../lib/format';
 import type { Project } from '../projects';
-import type { ReleaseStats } from '../lib/github';
+import type { KairosStats } from '../lib/github';
 
 interface Props {
   project: Project;
   lang: Lang;
-  stats: ReleaseStats;
+  stats: KairosStats;
 }
 
 const { project, lang, stats } = Astro.props;

@@ -22,10 +22,13 @@ export function startNightSky(canvas: HTMLCanvasElement): void {
   let specks = Array.from({ length: count() }, () => make(false));
 
   let running = true;
+  // A hidden tab keeps its waiting frame and runs it when shown again: cancel it, or every switch adds a loop.
+  let raf = 0;
   document.addEventListener('visibilitychange', () => {
     running = !document.hidden;
     last = performance.now();
-    if (running) requestAnimationFrame(frame);
+    cancelAnimationFrame(raf);
+    if (running) raf = requestAnimationFrame(frame);
   });
 
   // movement follows the clock, not the screen's refresh rate: as calm on 144 Hz as on 60 Hz
@@ -49,7 +52,7 @@ export function startNightSky(canvas: HTMLCanvasElement): void {
       ctx!.beginPath(); ctx!.arc(s.x, s.y, s.r * 4, 0, 6.283); ctx!.fill();
     }
     if (specks.length < count()) specks.push(make(true));
-    requestAnimationFrame(frame);
+    raf = requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  raf = requestAnimationFrame(frame);
 }

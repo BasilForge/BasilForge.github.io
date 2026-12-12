@@ -1,13 +1,9 @@
 import fallback from '../data/github-fallback.json';
 
-export const REPO = 'BasilForge/Kairos';
+const REPO = 'BasilForge/Kairos';
 export const SETUP_ASSET = 'Kairos-Setup.exe';
-/** GitHub turns this into the newest release's file of that name. */
-export function latestDownloadUrl(repo: string, asset: string): string {
-  return `https://github.com/${repo}/releases/latest/download/${asset}`;
-}
-
-export const LATEST_SETUP_URL = latestDownloadUrl(REPO, SETUP_ASSET);
+/** GitHub turns this into the newest release's installer. */
+export const LATEST_SETUP_URL = `https://github.com/${REPO}/releases/latest/download/${SETUP_ASSET}`;
 
 export interface KairosStats {
   version: string;
@@ -17,9 +13,6 @@ export interface KairosStats {
   downloads: number;
   stars: number;
 }
-
-/** The same numbers for any repository's release file. */
-export type ReleaseStats = KairosStats;
 
 interface Asset {
   name?: unknown;
@@ -36,9 +29,9 @@ interface Release {
   assets?: unknown;
 }
 
-function assetOf(release: Release | null | undefined, asset: string): Asset | undefined {
+function setupOf(release: Release | null | undefined): Asset | undefined {
   if (!release || !Array.isArray(release.assets)) return undefined;
-  return (release.assets as Asset[]).find((a) => a?.name === asset);
+  return (release.assets as Asset[]).find((a) => a?.name === SETUP_ASSET);
 }
 
 /**
@@ -46,14 +39,14 @@ function assetOf(release: Release | null | undefined, asset: string): Asset | un
  * newest published release that has the installer, so another kind of release (the captions runtime) never takes
  * its place even when GitHub calls it "Latest". Null when the answers are not usable.
  */
-export function statsFrom(releases: unknown, repo: unknown, asset: string = SETUP_ASSET): KairosStats | null {
+export function statsFrom(releases: unknown, repo: unknown): KairosStats | null {
   if (!Array.isArray(releases)) return null;
   const stars = (repo as { stargazers_count?: unknown } | null)?.stargazers_count;
   if (typeof stars !== 'number') return null;
 
   const list = releases as Release[];
-  const latest = list.find((r) => r && !r.draft && !r.prerelease && assetOf(r, asset));
-  const setup = assetOf(latest, asset);
+  const latest = list.find((r) => r && !r.draft && !r.prerelease && setupOf(r));
+  const setup = setupOf(latest);
   if (
     !latest ||
     !setup ||
@@ -66,7 +59,7 @@ export function statsFrom(releases: unknown, repo: unknown, asset: string = SETU
   }
 
   const downloads = list.reduce((sum, r) => {
-    const count = assetOf(r, asset)?.download_count;
+    const count = setupOf(r)?.download_count;
     return sum + (typeof count === 'number' ? count : 0);
   }, 0);
 
@@ -83,16 +76,14 @@ export function statsFrom(releases: unknown, repo: unknown, asset: string = SETU
 const GITHUB_HEADERS = { Accept: 'application/vnd.github+json' };
 
 /**
- * Asks GitHub for a repository's releases and the repository at once; throws when either is refused or unreachable.
+ * Asks GitHub for Kairos's releases and the repository at once; throws when either is refused or unreachable.
  * Both answers are read to the end before giving up, so no request is left open behind the build.
  */
-export async function fetchReleaseStats(
-  repo: string,
-  asset: string,
+export async function fetchKairosStats(
   fetchImpl: typeof fetch,
   headers: Record<string, string> = GITHUB_HEADERS,
-): Promise<ReleaseStats | null> {
-  const api = `https://api.github.com/repos/${repo}`;
+): Promise<KairosStats | null> {
+  const api = `https://api.github.com/repos/${REPO}`;
   const answers = await Promise.allSettled(
     [`${api}/releases?per_page=100`, api].map(async (url) => {
       const response = await fetchImpl(url, { headers });
@@ -105,49 +96,24 @@ export async function fetchReleaseStats(
     if (answer.status === 'rejected') throw answer.reason;
     return answer.value;
   });
-  return statsFrom(releases, repoInfo, asset);
-}
-
-export function fetchKairosStats(fetchImpl: typeof fetch, headers?: Record<string, string>): Promise<KairosStats | null> {
-  return fetchReleaseStats(REPO, SETUP_ASSET, fetchImpl, headers);
+  return statsFrom(releases, repoInfo);
 }
 
 /** GitHub's numbers at build time; the saved ones when GitHub does not answer or answers with something unusable. */
-async function loadReleaseStats(
-  repo: string,
-  asset: string,
-  saved: ReleaseStats,
-  fetchImpl: typeof fetch = fetch,
-): Promise<ReleaseStats> {
+export async function loadKairosStats(fetchImpl: typeof fetch = fetch): Promise<KairosStats> {
   const headers: Record<string, string> = { ...GITHUB_HEADERS };
   const token = typeof process !== 'undefined' ? process.env.GITHUB_TOKEN : undefined;
   if (token) headers.Authorization = `Bearer ${token}`;
   try {
-    return (await fetchReleaseStats(repo, asset, fetchImpl, headers)) ?? saved;
+    return (await fetchKairosStats(fetchImpl, headers)) ?? fallback;
   } catch {
-    return saved;
+    return fallback;
   }
 }
 
-export function loadKairosStats(fetchImpl: typeof fetch = fetch): Promise<KairosStats> {
-  return loadReleaseStats(REPO, SETUP_ASSET, fallback, fetchImpl);
-}
+let buildStats: Promise<KairosStats> | undefined;
 
-const buildStats = new Map<string, Promise<ReleaseStats>>();
-
-/** The numbers for this build: each release file is asked about once, and every page shows the same answer. */
-export function releaseStatsForBuild(
-  repo: string,
-  asset: string,
-  saved: ReleaseStats,
-  fetchImpl?: typeof fetch,
-): Promise<ReleaseStats> {
-  const key = `${repo}/${asset}`;
-  let stats = buildStats.get(key);
-  if (!stats) buildStats.set(key, (stats = loadReleaseStats(repo, asset, saved, fetchImpl)));
-  return stats;
-}
-
+/** The numbers for this build: GitHub is asked once, and every page shows the same answer. */
 export function kairosStatsForBuild(): Promise<KairosStats> {
-  return releaseStatsForBuild(REPO, SETUP_ASSET, fallback);
+  return (buildStats ??= loadKairosStats());
 }

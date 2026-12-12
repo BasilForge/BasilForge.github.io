@@ -10,8 +10,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -23,14 +21,21 @@ jobs:
     steps:
       - name: Check out
         uses: actions/checkout@v7
-      - name: Install, build and upload
+      - name: Install, test, build, check and upload
         uses: withastro/action@v6
+        with:
+          # nothing is published unless the tests pass and every page, link and picture of the build is there
+          build-cmd: npm test && npm run build && npm run check:dist
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    # only this job may publish: the build, which installs packages from npm, gets no such right
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
